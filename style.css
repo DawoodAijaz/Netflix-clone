@@ -1,0 +1,1250 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,100..900;1,100..900&display=swap");
+@media screen and (max-width: 600px) {
+  /* Adjust the Hero Text Sizes */
+  .hero {
+    justify-content: flex-start !important;
+    /* padding-bottom: 100px !important; */
+  }
+  .hero > :nth-child(1) {
+    font-size: 29px !important; /* Smaller heading for tablets/phones */
+    padding: 0 20px; /* Prevents text from hitting the screen edges */
+    margin-top: 2px;
+  }
+  .hero :nth-child(2) {
+    font-size: 17px !important;
+    margin-top: 2px;
+  }
+  .hero :nth-child(3) {
+    font-size: 14px !important;
+    padding: 0 20px;
+    margin-top: 2px;
+  }
+  nav img {
+    height: 27px;
+  }
+
+  /* Make the Input and Button stack vertically */
+  .hero div:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    gap: 10px;
+  }
+
+  .hero input {
+    width: 90%;
+    max-width: 400px;
+    height: 45px;
+    padding: 10px 15px;
+    font-size: 17px;
+    box-sizing: border-box;
+  }
+
+  .hero button {
+    width: 150px; /* Adjust button width */
+    height: 50px;
+    font-size: large;
+  }
+}
+
+* {
+  font-family: "Archivo", sans-serif;
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+/* nav */
+nav {
+  display: flex;
+  max-width: 80vw;
+  justify-content: space-between;
+  margin: auto;
+  align-items: center;
+  height: 75px;
+}
+
+nav img {
+  color: red;
+  width: 155px;
+  position: relative;
+  z-index: 10;
+}
+nav button {
+  background-color: red;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  height: 34px;
+  width: 75px;
+}
+body {
+  background-color: black;
+  color: white;
+  overflow-x: hidden;
+}
+.main-hero {
+  position: absolute;
+  overflow-x: hidden;
+}
+.main {
+  background-image: url(assets/bg.jpg);
+  background-position: top center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.main .box {
+  background-color: black;
+  height: 100vh;
+  width: 100%;
+  opacity: 0.8;
+  position: absolute;
+  top: 0;
+}
+.hero button {
+  background-color: red;
+  color: white;
+  font-size: 20px;
+  font-weight: bolder;
+  border: none;
+  border-radius: 5px;
+  padding: 15px 18px;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+}
+.hero {
+  font-family: "Archivo", sans-serif;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  position: relative;
+  padding: 30px;
+  gap: 20px;
+}
+.hero input {
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid gray;
+  color: blue;
+  border-radius: 4px;
+  min-width: 300px;
+  position: relative;
+}
+
+.hero > :nth-child(1) {
+  font-weight: bolder;
+  font-size: 48px;
+  text-align: center;
+}
+
+.hero > :nth-child(2) {
+  font-weight: bold;
+  font-size: 24px;
+  text-align: center;
+}
+
+.hero > :nth-child(3) {
+  font-weight: bold;
+  font-size: 20px;
+  text-align: center;
+}
+.curve {
+  position: relative;
+  bottom: -6.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 125%;
+  height: 50px;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(
+    41% 86% at 50% 0%,
+    rgb(59, 66, 153) -15%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  border-top: 2px solid #e50914;
+  z-index: 10;
+}
+.container {
+  max-width: 1100px; /* 900px se barha kar 1100px kar diya */
+  width: 90%;       /* Choti screens ke liye behtar hai */
+  margin: 50px auto; /* 'auto' left aur right margin slider ko center kar dega */
+  padding: 0 20px;
+}
+.section-title {
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: white;
+}
+
+.slider {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slider::-webkit-scrollbar {
+  display: block;
+}
+.card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 180px;      
+  height: 260px;
+  scroll-snap-align: start;
+  border-radius: 8px;
+  overflow: visible;
+  padding: 15px 10px;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: pointer;
+  will-change: transform;
+}
+.card:hover{
+  transform: scale(1.08);
+  z-index: 20;
+}
+.card img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+.number {
+  position: absolute;
+  bottom: 9px;
+  left: -18px;
+  font-size: 105px;
+  font-weight: 900;
+  color: black;
+  -webkit-text-stroke: 1px white;
+}
+/* --- MORE REASONS TO JOIN SECTION --- */
+
+.reasons-section {
+  margin-top: 80px;
+}
+
+.reasons-grid {
+  display: grid;
+  /* Yeh jadu hai: Auto-fit se mobile/PC dono par cards khud adjust ho jayenge */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); 
+  gap: 20px;
+}
+
+.reason-card {
+  /* Original Netflix jaisa blue-purple gradient background */
+  background: linear-gradient(149deg, #192247 0%, #210e17 96.86%);
+  padding: 25px 20px;
+  border-radius: 15px;
+  position: relative;
+  min-height: 220px;
+}
+
+.reason-card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.reason-card p {
+  font-size: 16px;
+  color: #b3b3b3; /* Netflix ka light grey text color */
+  line-height: 1.4;
+}
+
+.card-icon {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 45px; /* Icon/Emoji ko bada karne ke liye */
+}
+/* --- MORE REASONS TO JOIN SECTION --- */
+.reasons-section {
+  margin-top: 80px;
+}
+
+.reasons-grid {
+  display: grid;
+  /* Yeh exactly 4 columns banayega same size ke */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px;
+}
+
+.reason-card {
+  background: linear-gradient(149deg, #192247 0%, #210e17 96.86%);
+  padding: 25px 20px;
+  border-radius: 15px;
+  position: relative;
+  min-height: 250px; /* Height thodi barha di taake text aur icon fit aa jayein */
+}
+
+.reason-card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.reason-card p {
+  font-size: 16px;
+  color: #b3b3b3;
+  line-height: 1.4;
+}
+
+/* Icons (Images) ki Styling */
+.card-icon {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+.card-icon img {
+  width: 80px;  /* Icon ka size yahan se set karein */
+  height: 80px;
+}
+
+/* Mobile aur Tablet ke liye (Taake choti screen par 4 cards dab na jayein) */
+@media screen and (max-width: 1280px) {
+  .reasons-grid {
+    grid-template-columns: repeat(2, 1fr); /* Tablet par 2 cards ek line mein */
+  }
+}
+
+@media screen and (max-width: 960px) {
+  .reasons-grid {
+    grid-template-columns: 1fr; /* Mobile par 1 card ek line mein */
+  }
+}
+/* =========================================
+   FAQ SECTION STYLING
+   ========================================= */
+
+.faq-section {
+  margin-top: 70px;
+}
+
+/* Professional Heading */
+.faq-heading {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Har sawal ke beech thoda gap */
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  background-color: #2d2d2d;
+  color: white;
+  font-size: 24px;
+}
+
+/* Summary (Clickable area) ka design aur hover */
+.faq-item summary {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  list-style: none; /* Default HTML arrow ko chhupane ke liye */
+  font-weight: 500;
+  background-color: #2d2d2d;
+  transition: background-color 0.3s ease; /* Hover ko smooth karne ke liye */
+}
+
+/* Chrome/Safari mein default arrow hatane ke liye (Backup) */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover State - Jab mouse upar aaye */
+.faq-item summary:hover {
+  background-color: #414141; /* Hover par Netflix jaisa lighter grey */
+}
+
+/* Answer wale dabbe ka background */
+.faq-answer {
+  padding: 24px;
+  background-color: #2d2d2d;
+  border-top: 2px solid black; /* Sawal aur jawab ke beech ki line */
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* Plus icon ka style aur animation */
+.icon {
+  font-size: 40px;
+  font-weight: 300;
+  transition: transform 0.3s ease; /* Ghumne ki animation */
+}
+
+/* Jab detail open ho jaye toh plus (+) ko rotate kar ke cross (x) bana do */
+details[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   FAQ BOTTOM EMAIL FORM
+   ========================================= */
+
+.faq-email {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.faq-email p {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.email-input-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.email-input-box input {
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid gray;
+  color: white;
+  border-radius: 4px;
+  min-width: 400px;
+  font-size: 16px;
+}
+
+.email-input-box button {
+  background-color: red;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+/* =========================================
+   FAQ SECTION STYLING
+   ========================================= */
+
+.faq-section {
+  margin-top: 70px;
+}
+
+/* Professional Heading */
+.faq-heading {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Har sawal ke beech thoda gap */
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  background-color: #2d2d2d;
+  color: white;
+  font-size: 24px;
+}
+
+/* Summary (Clickable area) ka design aur hover */
+.faq-item summary {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  list-style: none; /* Default HTML arrow ko chhupane ke liye */
+  font-weight: 500;
+  background-color: #2d2d2d;
+  transition: background-color 0.3s ease; /* Hover ko smooth karne ke liye */
+}
+
+/* Chrome/Safari mein default arrow hatane ke liye (Backup) */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover State - Jab mouse upar aaye */
+.faq-item summary:hover {
+  background-color: #414141; /* Hover par Netflix jaisa lighter grey */
+}
+
+/* Answer wale dabbe ka background */
+.faq-answer {
+  padding: 24px;
+  background-color: #2d2d2d;
+  border-top: 2px solid black; /* Sawal aur jawab ke beech ki line */
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* Plus icon ka style aur animation */
+.icon {
+  font-size: 40px;
+  font-weight: 300;
+  transition: transform 0.3s ease; /* Ghumne ki animation */
+}
+
+/* Jab detail open ho jaye toh plus (+) ko rotate kar ke cross (x) bana do */
+details[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   FAQ BOTTOM EMAIL FORM
+   ========================================= */
+
+.faq-email {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.faq-email p {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.email-input-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.email-input-box input {
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid gray;
+  color: white;
+  border-radius: 4px;
+  min-width: 400px;
+  font-size: 16px;
+}
+
+.email-input-box button {
+  background-color: red;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+/* =========================================
+   FAQ SECTION STYLING
+   ========================================= */
+
+.faq-section {
+  margin-top: 70px;
+}
+
+/* Professional Heading */
+.faq-heading {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Har sawal ke beech thoda gap */
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  background-color: #2d2d2d;
+  color: white;
+  font-size: 24px;
+}
+
+/* Summary (Clickable area) ka design aur hover */
+.faq-item summary {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  list-style: none; /* Default HTML arrow ko chhupane ke liye */
+  font-weight: 500;
+  background-color: #2d2d2d;
+  transition: background-color 0.3s ease; /* Hover ko smooth karne ke liye */
+}
+
+/* Chrome/Safari mein default arrow hatane ke liye (Backup) */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover State - Jab mouse upar aaye */
+.faq-item summary:hover {
+  background-color: #414141; /* Hover par Netflix jaisa lighter grey */
+}
+
+/* Answer wale dabbe ka background */
+.faq-answer {
+  padding: 24px;
+  background-color: #2d2d2d;
+  border-top: 2px solid black; /* Sawal aur jawab ke beech ki line */
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* Plus icon ka style aur animation */
+.icon {
+  font-size: 40px;
+  font-weight: 300;
+  transition: transform 0.3s ease; /* Ghumne ki animation */
+}
+
+/* Jab detail open ho jaye toh plus (+) ko rotate kar ke cross (x) bana do */
+details[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   FAQ BOTTOM EMAIL FORM
+   ========================================= */
+
+.faq-email {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.faq-email p {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.email-input-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.email-input-box input {
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid gray;
+  color: white;
+  border-radius: 4px;
+  min-width: 400px;
+  font-size: 16px;
+}
+
+.email-input-box button {
+  background-color: red;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+/* =========================================
+   FAQ SECTION STYLING
+   ========================================= */
+
+.faq-section {
+  margin-top: 70px;
+}
+
+/* Professional Heading */
+.faq-heading {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Har sawal ke beech thoda gap */
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  background-color: #2d2d2d;
+  color: white;
+  font-size: 24px;
+}
+
+/* Summary (Clickable area) ka design aur hover */
+.faq-item summary {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  list-style: none; /* Default HTML arrow ko chhupane ke liye */
+  font-weight: 500;
+  background-color: #2d2d2d;
+  transition: background-color 0.3s ease; /* Hover ko smooth karne ke liye */
+}
+
+/* Chrome/Safari mein default arrow hatane ke liye (Backup) */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover State - Jab mouse upar aaye */
+.faq-item summary:hover {
+  background-color: #414141; /* Hover par Netflix jaisa lighter grey */
+}
+
+/* Answer wale dabbe ka background */
+.faq-answer {
+  padding: 24px;
+  background-color: #2d2d2d;
+  border-top: 2px solid black; /* Sawal aur jawab ke beech ki line */
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* Plus icon ka style aur animation */
+.icon {
+  font-size: 40px;
+  font-weight: 300;
+  transition: transform 0.3s ease; /* Ghumne ki animation */
+}
+
+/* Jab detail open ho jaye toh plus (+) ko rotate kar ke cross (x) bana do */
+details[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   FAQ BOTTOM EMAIL FORM
+   ========================================= */
+
+.faq-email {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.faq-email p {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.email-input-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.email-input-box input {
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid gray;
+  color: white;
+  border-radius: 4px;
+  min-width: 400px;
+  font-size: 16px;
+}
+
+.email-input-box button {
+  background-color: red;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+/* =========================================
+   FAQ SECTION STYLING
+   ========================================= */
+
+.faq-section {
+  margin-top: 70px;
+}
+
+/* Professional Heading */
+.faq-heading {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Har sawal ke beech thoda gap */
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  background-color: #2d2d2d;
+  color: white;
+  font-size: 24px;
+}
+
+/* Summary (Clickable area) ka design aur hover */
+.faq-item summary {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  list-style: none; /* Default HTML arrow ko chhupane ke liye */
+  font-weight: 500;
+  background-color: #2d2d2d;
+  transition: background-color 0.3s ease; /* Hover ko smooth karne ke liye */
+}
+
+/* Chrome/Safari mein default arrow hatane ke liye (Backup) */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover State - Jab mouse upar aaye */
+.faq-item summary:hover {
+  background-color: #414141; /* Hover par Netflix jaisa lighter grey */
+}
+
+/* Answer wale dabbe ka background */
+.faq-answer {
+  padding: 24px;
+  background-color: #2d2d2d;
+  border-top: 2px solid black; /* Sawal aur jawab ke beech ki line */
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* Plus icon ka style aur animation */
+.icon {
+  font-size: 40px;
+  font-weight: 300;
+  transition: transform 0.3s ease; /* Ghumne ki animation */
+}
+
+/* Jab detail open ho jaye toh plus (+) ko rotate kar ke cross (x) bana do */
+details[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   FAQ BOTTOM EMAIL FORM
+   ========================================= */
+
+.faq-email {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.faq-email p {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.email-input-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.email-input-box input {
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid gray;
+  color: white;
+  border-radius: 4px;
+  min-width: 400px;
+  font-size: 16px;
+}
+
+.email-input-box button {
+  background-color: red;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+/* =========================================
+   FAQ SECTION STYLING
+   ========================================= */
+
+.faq-section {
+  margin-top: 70px;
+}
+
+/* Professional Heading */
+.faq-heading {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Har sawal ke beech thoda gap */
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  background-color: #2d2d2d;
+  color: white;
+  font-size: 24px;
+}
+
+/* Summary (Clickable area) ka design aur hover */
+.faq-item summary {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  list-style: none; /* Default HTML arrow ko chhupane ke liye */
+  font-weight: 500;
+  background-color: #2d2d2d;
+  transition: background-color 0.3s ease; /* Hover ko smooth karne ke liye */
+}
+
+/* Chrome/Safari mein default arrow hatane ke liye (Backup) */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover State - Jab mouse upar aaye */
+.faq-item summary:hover {
+  background-color: #414141; /* Hover par Netflix jaisa lighter grey */
+}
+
+/* Answer wale dabbe ka background */
+.faq-answer {
+  padding: 24px;
+  background-color: #2d2d2d;
+  border-top: 2px solid black; /* Sawal aur jawab ke beech ki line */
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* Plus icon ka style aur animation */
+.icon {
+  font-size: 40px;
+  font-weight: 300;
+  transition: transform 0.3s ease; /* Ghumne ki animation */
+}
+
+/* Jab detail open ho jaye toh plus (+) ko rotate kar ke cross (x) bana do */
+details[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   FAQ BOTTOM EMAIL FORM
+   ========================================= */
+
+.faq-email {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.faq-email p {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.email-input-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.email-input-box input {
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid gray;
+  color: white;
+  border-radius: 4px;
+  min-width: 400px;
+  font-size: 16px;
+}
+
+.email-input-box button {
+  background-color: red;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   FAQ SECTION STYLING
+   ========================================= */
+
+.faq-section {
+  margin-top: 70px;
+}
+
+/* Professional Heading */
+.faq-heading {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Har sawal ke beech thoda gap */
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  background-color: #2d2d2d;
+  color: white;
+  font-size: 24px;
+}
+
+/* Summary (Clickable area) ka design aur hover */
+.faq-item summary {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  list-style: none; /* Default HTML arrow ko chhupane ke liye */
+  font-weight: 500;
+  background-color: #2d2d2d;
+  transition: background-color 0.3s ease; /* Hover ko smooth karne ke liye */
+}
+
+/* Chrome/Safari mein default arrow hatane ke liye (Backup) */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover State - Jab mouse upar aaye */
+.faq-item summary:hover {
+  background-color: #414141; /* Hover par Netflix jaisa lighter grey */
+}
+
+/* Answer wale dabbe ka background */
+.faq-answer {
+  padding: 24px;
+  background-color: #2d2d2d;
+  border-top: 2px solid black; /* Sawal aur jawab ke beech ki line */
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* Plus icon ka style aur animation */
+.icon {
+  font-size: 40px;
+  font-weight: 300;
+  transition: transform 0.3s ease; /* Ghumne ki animation */
+}
+
+/* Jab detail open ho jaye toh plus (+) ko rotate kar ke cross (x) bana do */
+details[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   FAQ BOTTOM EMAIL FORM
+   ========================================= */
+
+.faq-email {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.faq-email p {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.email-input-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.email-input-box input {
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid gray;
+  color: white;
+  border-radius: 4px;
+  min-width: 400px;
+  font-size: 16px;
+}
+
+.email-input-box button {
+  background-color: red;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+/* =========================================
+   MOBILE RESPONSIVENESS (FAQ)
+   ========================================= */
+@media screen and (max-width: 600px) {
+  .faq-heading {
+    font-size: 32px; /* Mobile par heading choti */
+  }
+  .faq-item summary, .faq-answer {
+    font-size: 18px; /* Mobile par text thoda chota */
+    padding: 18px;
+  }
+  .email-input-box {
+    flex-direction: column;
+    align-items: center;
+  }
+  .email-input-box input {
+    min-width: 90%;
+  }
+  .email-input-box button {
+    width: 150px;
+    font-size: 18px;
+    margin-top: 10px;
+  }
+}
+/* =========================================
+   FOOTER SECTION STYLING
+   ========================================= */
+
+.footer-section {
+  color: #b3b3b3; /* Netflix ka special light grey color */
+  margin-top: 80px;
+  margin-bottom: 50px;
+}
+
+.footer-top {
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.footer-top a {
+  color: #b3b3b3;
+  text-decoration: underline;
+}
+
+/* Grid magic for 4 columns */
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 barabar hisson mein divide karega */
+  gap: 15px;
+  list-style: none; /* Default bullets hatane ke liye */
+  margin-bottom: 30px;
+}
+
+.footer-links li a {
+  color: #b3b3b3;
+  font-size: 14px;
+  text-decoration: underline; /* Links ke neeche line */
+  text-decoration-color: transparent; /* Shuru mein line chupane ke liye */
+  transition: text-decoration-color 0.3s ease;
+}
+
+/* Hover Effect: Jab mouse upar aaye toh line nazar aaye */
+.footer-links li a:hover {
+  text-decoration-color: #b3b3b3;
+}
+
+/* Language Dropdown Styling */
+.footer-language {
+  margin-bottom: 20px;
+}
+
+.footer-language select {
+  background-color: transparent; /* Andar se khali/black */
+  color: white;
+  border: 1px solid #5e5e5e; /* Grey border */
+  padding: 10px 30px 10px 15px;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  font-size: 14px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (FOOTER)
+   ========================================= */
+
+/* Tablet View */
+@media screen and (max-width: 900px) {
+  .footer-links {
+    grid-template-columns: repeat(3, 1fr); /* Tablet par 3 columns */
+  }
+}
+
+/* Mobile View */
+@media screen and (max-width: 600px) {
+  .footer-links {
+    grid-template-columns: repeat(2, 1fr); /* Phone par 2 columns, Netflix yahi karta hai */
+  }
+  .footer-section {
+    margin-top: 40px;
+  }
+}
+
